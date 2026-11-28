@@ -26,7 +26,8 @@
     }
   ],
   "hide": [
-    "nextjs-portal"
+    "nextjs-portal",
+    "[data-sonner-toaster]"
   ],
   "auth": {
     "steps": [
