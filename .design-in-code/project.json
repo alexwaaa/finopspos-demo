@@ -1,0 +1,173 @@
+{
+  "name": "FinOpenPOS",
+  "install": "bun install",
+  "dev": {
+    "command": "bun run dev:web",
+    "port": 3001,
+    "readyPath": "/login"
+  },
+  "envFiles": [
+    {
+      "path": "apps/web/.env",
+      "vars": {
+        "BETTER_AUTH_SECRET": "$random",
+        "BETTER_AUTH_URL": "http://localhost:3001"
+      }
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cookies": [
+    {
+      "name": "locale",
+      "value": "pt-BR"
+    }
+  ],
+  "hide": [
+    "nextjs-portal"
+  ],
+  "auth": {
+    "steps": [
+      {
+        "goto": "/login"
+      },
+      {
+        "fill": "input[type=email]",
+        "value": "test@example.com"
+      },
+      {
+        "fill": "input[type=password]",
+        "value": "test1234"
+      },
+      {
+        "press": "input[type=password]",
+        "key": "Enter"
+      },
+      {
+        "waitForUrl": "**/admin**"
+      }
+    ]
+  },
+  "rules": [
+    "Componentes de interface ficam em packages/ui/src/components (padrão shadcn). Reutilize-os antes de criar algo novo.",
+    "Cores, raios e espaçamentos vêm dos tokens CSS em packages/ui/src/styles. Não use valores soltos.",
+    "Todo texto visível passa pelo next-intl: adicione as chaves em apps/web/src/messages/en.ts e pt-BR.ts.",
+    "Não altere packages/db, packages/api, packages/auth nem packages/fiscal: a entrega é só de frontend.",
+    "Formatação segue o Biome do repositório (tabs, aspas duplas)."
+  ],
+  "journeys": [
+    {
+      "id": "venda-pdv",
+      "name": "Venda no PDV",
+      "instants": [
+        {
+          "id": "login",
+          "name": "Entrar",
+          "route": "/login",
+          "anonymous": true
+        },
+        {
+          "id": "painel",
+          "name": "Painel",
+          "route": "/admin"
+        },
+        {
+          "id": "pdv-vazio",
+          "name": "PDV vazio",
+          "route": "/admin/pos"
+        },
+        {
+          "id": "pdv-escolhendo-cliente",
+          "name": "PDV: escolhendo o cliente",
+          "route": "/admin/pos",
+          "steps": [
+            {
+              "click": "button:has-text(\"Selecionar Cliente\")"
+            },
+            {
+              "waitFor": "role=option >> nth=0"
+            }
+          ]
+        },
+        {
+          "id": "pdv-cliente-pagamento",
+          "name": "PDV: cliente e pagamento definidos",
+          "route": "/admin/pos",
+          "steps": [
+            {
+              "click": "button:has-text(\"Selecionar Cliente\")"
+            },
+            {
+              "click": "role=option >> nth=0"
+            },
+            {
+              "click": "button:has-text(\"Selecionar Forma de Pagamento\")"
+            },
+            {
+              "click": "role=option >> nth=0"
+            }
+          ]
+        },
+        {
+          "id": "pdv-carrinho",
+          "name": "PDV: produtos no carrinho",
+          "route": "/admin/pos",
+          "steps": [
+            {
+              "click": "button:has-text(\"Selecionar Cliente\")"
+            },
+            {
+              "click": "role=option >> nth=0"
+            },
+            {
+              "click": "button:has-text(\"Selecionar Forma de Pagamento\")"
+            },
+            {
+              "click": "role=option >> nth=0"
+            },
+            {
+              "click": "button:has-text(\"Adicionar Produto\")"
+            },
+            {
+              "click": "role=option >> nth=0"
+            },
+            {
+              "click": "button:has-text(\"Adicionar Produto\")"
+            },
+            {
+              "click": "role=option >> nth=1"
+            },
+            {
+              "click": "button:has-text(\"Adicionar Produto\")"
+            },
+            {
+              "click": "role=option >> nth=2"
+            }
+          ]
+        },
+        {
+          "id": "pedidos",
+          "name": "Pedidos",
+          "route": "/admin/orders"
+        },
+        {
+          "id": "pedido-detalhe",
+          "name": "Detalhe do pedido",
+          "route": "/admin/orders/1"
+        },
+        {
+          "id": "caixa",
+          "name": "Caixa",
+          "route": "/admin/cashier"
+        },
+        {
+          "id": "produtos",
+          "name": "Produtos",
+          "route": "/admin/products"
+        }
+      ]
+    }
+  ]
+}
