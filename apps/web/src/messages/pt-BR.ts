@@ -220,7 +220,7 @@ const messages: Messages = {
     addProduct: "Adicionar Produto",
     qty: "Qtd",
     selectProducts: "Selecione produtos acima para adicioná-los ao pedido",
-    createOrder: "Criar Pedido",
+    createOrder: "Criar",
     outOfStock: "{name} está sem estoque",
     limitedStock: "Apenas {count} unidades de {name} disponíveis",
     limitedUnits: "Apenas {count} unidades disponíveis",
