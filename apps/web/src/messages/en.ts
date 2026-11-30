@@ -210,7 +210,7 @@ const messages = {
     nameRequired: "Name is required",
   },
   pos: {
-    saleDetails: "Sale Details",
+    saleDetails: "Sale",
     selectCustomer: "Select Customer",
     selectPaymentMethod: "Select Payment Method",
     products: "Products",
