@@ -212,7 +212,7 @@ const messages: Messages = {
     nameRequired: "Nome é obrigatório",
   },
   pos: {
-    saleDetails: "Detalhes da Venda",
+    saleDetails: "Venda",
     selectCustomer: "Selecionar Cliente",
     selectPaymentMethod: "Selecionar Forma de Pagamento",
     products: "Produtos",
