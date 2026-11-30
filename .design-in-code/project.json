@@ -52,11 +52,19 @@
     ]
   },
   "rules": [
-    "Componentes de interface ficam em packages/ui/src/components (padrão shadcn). Reutilize-os antes de criar algo novo.",
+    "Componentes de interface do design system ficam em packages/ui/src/components (padrão shadcn). Reutilize-os como estão; composições novas ficam em apps/web/src/components.",
     "Cores, raios e espaçamentos vêm dos tokens CSS em packages/ui/src/styles. Não use valores soltos.",
+    "O design system (packages/ui) não pode ser alterado pela design-in-code. Se o pedido exigir mudar um componente base ou um token, não faça e explique.",
     "Todo texto visível passa pelo next-intl: adicione as chaves em apps/web/src/messages/en.ts e pt-BR.ts.",
     "Não altere packages/db, packages/api, packages/auth nem packages/fiscal: a entrega é só de frontend.",
     "Formatação segue o Biome do repositório (tabs, aspas duplas)."
+  ],
+  "protected": [
+    "packages/ui/**",
+    "packages/db/**",
+    "packages/api/**",
+    "packages/auth/**",
+    "packages/fiscal/**"
   ],
   "journeys": [
     {
