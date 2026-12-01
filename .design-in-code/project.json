@@ -180,6 +180,32 @@
           "route": "/admin/orders"
         },
         {
+          "id": "pedido-excluir-confirmacao",
+          "name": "Pedidos: confirmar exclusão",
+          "route": "/admin/orders",
+          "steps": [
+            {
+              "click": "tr:has-text(\"Pendente\") >> button:has-text(\"Excluir\") >> nth=0"
+            },
+            {
+              "waitFor": "role=dialog"
+            }
+          ]
+        },
+        {
+          "id": "pedido-excluir-bloqueado",
+          "name": "Pedidos: exclusão bloqueada (concluído)",
+          "route": "/admin/orders",
+          "steps": [
+            {
+              "click": "tr:has-text(\"Concluído\") >> button:has-text(\"Excluir\") >> nth=0"
+            },
+            {
+              "waitFor": "role=dialog"
+            }
+          ]
+        },
+        {
           "id": "pedido-detalhe",
           "name": "Detalhe do pedido",
           "route": "/admin/orders/1"
