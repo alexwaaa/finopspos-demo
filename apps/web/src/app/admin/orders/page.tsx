@@ -4,9 +4,9 @@ import { useState, useMemo } from "react";
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod/v4";
 import { Card, CardContent, CardHeader } from "@finopenpos/ui/components/card";
-import { FilePenIcon, TrashIcon, EyeIcon, ShoppingCartIcon } from "lucide-react";
+import { FilePenIcon, TrashIcon, EyeIcon, ShoppingCartIcon, AlertTriangleIcon } from "lucide-react";
 import { Button } from "@finopenpos/ui/components/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@finopenpos/ui/components/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@finopenpos/ui/components/dialog";
 import { Input } from "@finopenpos/ui/components/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@finopenpos/ui/components/select";
 import { Label } from "@finopenpos/ui/components/label";
@@ -91,6 +91,7 @@ export default function OrdersPage() {
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleteBlockedOpen, setIsDeleteBlockedOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -147,6 +148,15 @@ export default function OrdersPage() {
     setIsDialogOpen(true);
   };
 
+  const openDelete = (o: Order) => {
+    if (o.status === "completed") {
+      setIsDeleteBlockedOpen(true);
+      return;
+    }
+    setDeleteId(o.id);
+    setIsDeleteOpen(true);
+  };
+
   const handleDelete = () => {
     if (deleteId !== null) {
       deleteMutation.mutate({ id: deleteId });
@@ -161,7 +171,7 @@ export default function OrdersPage() {
     render: (row) => (
       <TableActions>
         <TableActionButton onClick={() => openEdit(row)} icon={<FilePenIcon className="w-4 h-4" />} label={tc("edit")} />
-        <TableActionButton variant="danger" onClick={() => { setDeleteId(row.id); setIsDeleteOpen(true); }} icon={<TrashIcon className="w-4 h-4" />} label={tc("delete")} />
+        <TableActionButton variant="danger" onClick={() => openDelete(row)} icon={<TrashIcon className="w-4 h-4" />} label={tc("delete")} />
         <Link href={`/admin/orders/${row.id}`} prefetch={false} onClick={(e) => e.stopPropagation()}>
           <Button size="icon" variant="ghost"><EyeIcon className="w-4 h-4" /><span className="sr-only">{tc("view")}</span></Button>
         </Link>
@@ -252,6 +262,21 @@ export default function OrdersPage() {
       </Dialog>
 
       <DeleteConfirmationDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onConfirm={handleDelete} description={t("deleteMessage")} />
+
+      <Dialog open={isDeleteBlockedOpen} onOpenChange={setIsDeleteBlockedOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <AlertTriangleIcon className="w-5 h-5 text-destructive" />
+              {t("deleteBlockedTitle")}
+            </DialogTitle>
+            <DialogDescription>{t("deleteBlockedMessage")}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button onClick={() => setIsDeleteBlockedOpen(false)}>{t("deleteBlockedClose")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }
