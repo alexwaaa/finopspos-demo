@@ -42,7 +42,7 @@ const messages = {
     cashier: "Cashier",
     products: "Products",
     customers: "Customers",
-    orders: "Orders",
+    orders: "My orders",
     paymentMethods: "Payment Methods",
     pos: "Point of Sale",
     adminPanel: "Admin Panel",
