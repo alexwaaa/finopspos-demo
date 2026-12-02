@@ -44,7 +44,7 @@ const messages: Messages = {
     cashier: "Caixa",
     products: "Produtos",
     customers: "Clientes",
-    orders: "Pedidos",
+    orders: "Meus pedidos",
     paymentMethods: "Formas de Pagamento",
     pos: "Ponto de Venda",
     adminPanel: "Painel Admin",
