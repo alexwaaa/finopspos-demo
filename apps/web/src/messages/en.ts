@@ -44,7 +44,7 @@ const messages = {
     customers: "Customers",
     orders: "Orders",
     paymentMethods: "Payment Methods",
-    pos: "Point of Sale",
+    pos: "Ponto +",
     adminPanel: "Admin Panel",
     openMenu: "Open menu",
     myAccount: "My Account",
