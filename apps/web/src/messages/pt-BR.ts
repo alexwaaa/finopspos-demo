@@ -46,7 +46,7 @@ const messages: Messages = {
     customers: "Clientes",
     orders: "Pedidos",
     paymentMethods: "Formas de Pagamento",
-    pos: "Ponto de Venda",
+    pos: "Ponto +",
     adminPanel: "Painel Admin",
     openMenu: "Abrir menu",
     myAccount: "Minha Conta",
