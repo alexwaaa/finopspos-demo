@@ -55,7 +55,7 @@ const messages: Messages = {
     logout: "Sair",
   },
   login: {
-    title: "Boas vindas!",
+    title: "Que bom ter você de volta! 🎉",
     subtitle: "Digite suas credenciais para acessar sua conta.",
     email: "E-mail",
     password: "Senha",
