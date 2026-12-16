@@ -53,7 +53,7 @@ const messages = {
     logout: "Logout",
   },
   login: {
-    title: "So great to have you back! 🎉",
+    title: "Sign in to your account",
     subtitle: "Enter your credentials to access your account.",
     email: "Email",
     password: "Password",
