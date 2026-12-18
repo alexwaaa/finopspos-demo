@@ -178,8 +178,9 @@ const messages = {
     orderNotFound: "Order not found",
   },
   cashier: {
-    title: "Your cash, all in order 💰",
-    subtitle: "Manage your cashier transactions.",
+    title: "Cash statement",
+    subtitle:
+      "Review all recorded income and expenses, with category, date, amount, and status. On this screen you can record new transactions, edit existing entries, and delete them.",
     editTransaction: "Edit Transaction",
     noTransactions: "No transactions yet.",
     deleteMessage: "Are you sure you want to delete this transaction? This action cannot be undone.",

@@ -180,8 +180,9 @@ const messages: Messages = {
     orderNotFound: "Pedido não encontrado",
   },
   cashier: {
-    title: "Seu caixa em dia 💰",
-    subtitle: "Gerencie suas transações do caixa.",
+    title: "Extrato do caixa",
+    subtitle:
+      "Consulte todas as receitas e despesas registradas, com categoria, data, valor e status. Nesta tela você pode registrar novas transações, editar lançamentos existentes e excluí-los.",
     editTransaction: "Editar Transação",
     noTransactions: "Nenhuma transação ainda.",
     deleteMessage: "Tem certeza que deseja excluir esta transação? Esta ação não pode ser desfeita.",
