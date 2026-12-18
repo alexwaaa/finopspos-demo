@@ -180,7 +180,7 @@ const messages: Messages = {
     orderNotFound: "Pedido não encontrado",
   },
   cashier: {
-    title: "Transações do Caixa",
+    title: "Seu caixa em dia 💰",
     subtitle: "Gerencie suas transações do caixa.",
     editTransaction: "Editar Transação",
     noTransactions: "Nenhuma transação ainda.",
