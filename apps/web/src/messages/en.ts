@@ -178,7 +178,7 @@ const messages = {
     orderNotFound: "Order not found",
   },
   cashier: {
-    title: "Cashier Transactions",
+    title: "Your cash, all in order 💰",
     subtitle: "Manage your cashier transactions.",
     editTransaction: "Edit Transaction",
     noTransactions: "No transactions yet.",
