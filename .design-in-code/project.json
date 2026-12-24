@@ -92,6 +92,16 @@
           "id": "painel",
           "name": "Painel",
           "route": "/admin"
+        },
+        {
+          "id": "painel-carregado",
+          "name": "Painel carregado",
+          "route": "/admin",
+          "steps": [
+            {
+              "waitFor": "text=Lucro Líquido"
+            }
+          ]
         }
       ]
     },
