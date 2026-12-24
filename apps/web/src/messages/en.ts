@@ -81,6 +81,12 @@ const messages = {
     namePlaceholder: "John Doe",
     emailPlaceholder: "name@example.com",
     passwordPlaceholder: "Min. 8 characters",
+    brandTitle: "Open your store in minutes",
+    brandSubtitle: "Create your free account and start selling today.",
+    featureSales: "Start registering sales right after signing up",
+    featureStock: "Add your products and organize your stock",
+    featureReports: "Follow your cash flow and results from day one",
+    brandFooter: "Open-source point of sale system",
   },
   dashboard: {
     totalRevenue: "Total Revenue",

@@ -83,6 +83,12 @@ const messages: Messages = {
     namePlaceholder: "João Silva",
     emailPlaceholder: "nome@exemplo.com",
     passwordPlaceholder: "Mín. 8 caracteres",
+    brandTitle: "Abra sua loja em poucos minutos",
+    brandSubtitle: "Crie sua conta gratuita e comece a vender hoje mesmo.",
+    featureSales: "Registre vendas logo após o cadastro",
+    featureStock: "Cadastre seus produtos e organize o estoque",
+    featureReports: "Acompanhe caixa e resultados desde o primeiro dia",
+    brandFooter: "Sistema de ponto de venda de código aberto",
   },
   dashboard: {
     totalRevenue: "Receita Total",
