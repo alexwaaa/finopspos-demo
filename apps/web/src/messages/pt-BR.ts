@@ -64,6 +64,12 @@ const messages: Messages = {
     noAccount: "Não tem uma conta?",
     signUp: "Cadastre-se",
     emailPlaceholder: "nome@exemplo.com",
+    brandTitle: "Que bom ver você de novo",
+    brandSubtitle: "Tudo o que você precisa para tocar seu ponto de venda em um só lugar.",
+    featureSales: "Registre vendas e pedidos em poucos cliques",
+    featureStock: "Mantenha produtos e estoque sob controle",
+    featureReports: "Acompanhe o caixa e os resultados da loja",
+    brandFooter: "Sistema de ponto de venda de código aberto",
   },
   signup: {
     title: "Criar uma conta",

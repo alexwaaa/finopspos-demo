@@ -62,6 +62,12 @@ const messages = {
     noAccount: "Don't have an account?",
     signUp: "Sign up",
     emailPlaceholder: "name@example.com",
+    brandTitle: "Welcome back to your store",
+    brandSubtitle: "Everything you need to run your point of sale in one place.",
+    featureSales: "Register sales and orders in a few clicks",
+    featureStock: "Keep products and stock under control",
+    featureReports: "Follow your cash flow and results",
+    brandFooter: "Open-source point of sale system",
   },
   signup: {
     title: "Create an account",
