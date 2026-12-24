@@ -36,12 +36,16 @@ export default function LoginPage() {
       <div className="absolute top-4 right-4">
         <LocaleSwitcher />
       </div>
-      <aside className="hidden flex-col justify-between bg-muted p-10 lg:flex">
-        <div className="flex items-center gap-2 text-lg font-semibold">
+      <aside className="relative hidden flex-col justify-between bg-muted bg-[url('/login-sky.svg')] bg-cover bg-center p-10 lg:flex">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/60 to-transparent"
+        />
+        <div className="relative flex items-center gap-2 text-lg font-semibold">
           <MountainIcon className="h-6 w-6" />
           <span>FinOpenPOS</span>
         </div>
-        <div className="space-y-6">
+        <div className="relative space-y-6">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold">{t("brandTitle")}</h1>
             <p className="text-muted-foreground">{t("brandSubtitle")}</p>
@@ -57,7 +61,9 @@ export default function LoginPage() {
             ))}
           </ul>
         </div>
-        <p className="text-sm text-muted-foreground">{t("brandFooter")}</p>
+        <p className="relative text-sm text-muted-foreground">
+          {t("brandFooter")}
+        </p>
       </aside>
       <div className="flex items-center justify-center p-6 lg:p-10">
         <div className="w-full max-w-sm space-y-6">
