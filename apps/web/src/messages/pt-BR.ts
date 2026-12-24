@@ -90,6 +90,10 @@ const messages: Messages = {
     featureReports: "Acompanhe caixa e resultados desde o primeiro dia",
     brandFooter: "Sistema de ponto de venda de código aberto",
   },
+  entering: {
+    title: "Preparando sua loja",
+    subtitle: "Estamos carregando o seu painel. Leva só um instante.",
+  },
   dashboard: {
     totalRevenue: "Receita Total",
     completedIncome: "Transações de receita concluídas",

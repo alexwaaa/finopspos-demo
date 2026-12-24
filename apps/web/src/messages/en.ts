@@ -88,6 +88,10 @@ const messages = {
     featureReports: "Follow your cash flow and results from day one",
     brandFooter: "Open-source point of sale system",
   },
+  entering: {
+    title: "Getting your store ready",
+    subtitle: "We're loading your dashboard. This only takes a moment.",
+  },
   dashboard: {
     totalRevenue: "Total Revenue",
     completedIncome: "Completed income transactions",

@@ -19,7 +19,7 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath("/admin", "layout");
-  redirect("/admin");
+  redirect("/entrando");
 }
 
 export async function logout() {
