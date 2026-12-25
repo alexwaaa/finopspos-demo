@@ -26,3 +26,7 @@ Esta cópia roda em produção no Railway com um Postgres à parte:
 - `BETTER_AUTH_URL` é o endereço público; `SIGNUP_DISABLED=true` fecha o cadastro.
 
 O caminho de produção do projeto original (`Dockerfile.production`, `docker-entrypoint-prod.sh`, `compose-production.yaml` e `apps/web/scripts/prepare-prod.ts`) foi removido daqui: reescrevia o código no build e não acompanhava o código atual. O `README` e `apps/docs` ainda descrevem esse caminho; valem para o projeto original, não para esta cópia.
+
+## Carga de demonstração (loja de jogos)
+
+`apps/web/scripts/carga-loja-jogos.ts` grava, direto no Postgres, uma loja de jogos fictícia na conta única da base: formas de pagamento, produtos, clientes inventados e vendas de 01/09/2026 a 24/12/2026 em dias úteis. Os dados são sempre os mesmos a cada execução. Só carrega em conta vazia; `--substituir` apaga antes o que houver, até 50 eventos.
