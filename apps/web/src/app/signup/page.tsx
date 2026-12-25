@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { BrandTag } from "@/components/brand-tag";
 
 const features = [
   { key: "featureSales", icon: ShoppingCartIcon },
@@ -38,14 +39,11 @@ export default function SignupPage() {
             <h1 className="text-3xl font-bold">{t("brandTitle")}</h1>
             <p className="text-background/70">{t("brandSubtitle")}</p>
           </div>
-          <ul className="space-y-4">
+          <ul className="flex flex-col items-start gap-3">
             {features.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-background/10">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="pt-1.5 text-sm">{t(key)}</span>
-              </li>
+              <BrandTag key={key} icon={Icon}>
+                {t(key)}
+              </BrandTag>
             ))}
           </ul>
         </div>

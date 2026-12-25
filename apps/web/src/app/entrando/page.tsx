@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTRPC } from "@/lib/trpc/client";
+import { BrandTag } from "@/components/brand-tag";
 
 export default function EntrandoPage() {
   const t = useTranslations("entering");
@@ -42,11 +43,10 @@ export default function EntrandoPage() {
           <MountainIcon className="h-24 w-24" strokeWidth={1.5} />
           <span className="text-5xl font-bold tracking-tight">FinOpenPOS</span>
         </div>
-        <Loader2Icon className="h-8 w-8 animate-spin" />
-        <div className="space-y-2">
-          <h1 className="text-2xl font-bold">{t("title")}</h1>
-          <p className="text-sm text-background/70">{t("subtitle")}</p>
-        </div>
+        <h1 className="text-3xl font-bold">{t("title")}</h1>
+        <BrandTag as="div" icon={Loader2Icon} iconClassName="animate-spin">
+          {t("subtitle")}
+        </BrandTag>
       </div>
     </div>
   );
