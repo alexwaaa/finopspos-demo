@@ -10,6 +10,20 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(process.env.BASE_URL);
   }
 
+  // Cadastro público fechado (SIGNUP_DISABLED=true): bloqueia a página, a
+  // ação de cadastro e o endpoint de cadastro do better-auth.
+  if (
+    process.env.SIGNUP_DISABLED === "true" &&
+    (pathname.startsWith("/signup") || pathname.startsWith("/api/auth/sign-up"))
+  ) {
+    if (request.method !== "GET") {
+      return NextResponse.json({ error: "signup-disabled" }, { status: 403 });
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
+
   if (
     !sessionCookie &&
     !pathname.startsWith("/login") &&

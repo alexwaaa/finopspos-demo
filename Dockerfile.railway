@@ -1,0 +1,31 @@
+# Imagem de produção para o Railway.
+#
+# O Postgres é um serviço à parte: a aplicação recebe DATABASE_URL e, com ela,
+# usa o Postgres no lugar do PGlite embutido (ver apps/web/src/lib/db/index.ts).
+# Nada é reescrito no build; o código é o mesmo do desenvolvimento.
+#
+# Variáveis do serviço: DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL
+# e, opcionalmente, SIGNUP_DISABLED=true.
+
+FROM alpine:3.21 AS base
+RUN apk add --no-cache nodejs npm && npm i -g bun
+WORKDIR /app
+
+FROM base AS build
+COPY . .
+RUN bun install --frozen-lockfile
+
+# Valores só para o build; os de verdade chegam em tempo de execução.
+ENV BETTER_AUTH_SECRET=build-placeholder
+ENV DATABASE_URL=postgresql://build:build@localhost:5432/build
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN cd apps/web && bun run --bun next build
+
+FROM base AS runtime
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=build /app /app
+WORKDIR /app/apps/web
+
+# Aplica o esquema no Postgres e sobe o Next na porta que o Railway informar.
+CMD ["sh", "-c", "bunx drizzle-kit push && exec bun next start"]

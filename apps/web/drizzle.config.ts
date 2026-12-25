@@ -1,10 +1,19 @@
 import { defineConfig } from "drizzle-kit";
 
-export default defineConfig({
-  dialect: "postgresql",
-  driver: "pglite",
-  schema: "./src/lib/db/schema.ts",
-  dbCredentials: {
-    url: "./data/pglite",
-  },
-});
+// Com DATABASE_URL, aplica o esquema no Postgres; sem ela, no PGlite embutido.
+export default process.env.DATABASE_URL
+  ? defineConfig({
+      dialect: "postgresql",
+      schema: "./src/lib/db/schema.ts",
+      dbCredentials: {
+        url: process.env.DATABASE_URL,
+      },
+    })
+  : defineConfig({
+      dialect: "postgresql",
+      driver: "pglite",
+      schema: "./src/lib/db/schema.ts",
+      dbCredentials: {
+        url: "./data/pglite",
+      },
+    });
