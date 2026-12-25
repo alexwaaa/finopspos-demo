@@ -1,34 +1,67 @@
 "use client";
 
 import { signup } from "./actions";
-import { Card, CardContent, CardFooter } from "@finopenpos/ui/components/card";
 import { Label } from "@finopenpos/ui/components/label";
 import { Input } from "@finopenpos/ui/components/input";
 import Link from "next/link";
 import { Button } from "@finopenpos/ui/components/button";
-import { MountainIcon } from "lucide-react";
+import {
+  BarChart3Icon,
+  MountainIcon,
+  PackageIcon,
+  ShoppingCartIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { BrandTag } from "@/components/brand-tag";
+
+const features = [
+  { key: "featureSales", icon: ShoppingCartIcon },
+  { key: "featureStock", icon: PackageIcon },
+  { key: "featureReports", icon: BarChart3Icon },
+] as const;
 
 export default function SignupPage() {
   const t = useTranslations("signup");
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background">
+    <div className="grid min-h-screen bg-background lg:grid-cols-2">
       <div className="absolute top-4 right-4">
         <LocaleSwitcher />
       </div>
-      <div className="mx-auto w-full max-w-md space-y-6">
-        <div className="flex flex-col items-center space-y-2">
-          <MountainIcon className="h-10 w-10" />
-          <h2 className="text-2xl font-bold">{t("title")}</h2>
-          <p className="text-sm text-muted-foreground">
-            {t("subtitle")}
-          </p>
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-foreground p-10 text-background lg:flex">
+        <div className="relative flex flex-col items-start gap-4">
+          <MountainIcon className="h-24 w-24" strokeWidth={1.5} />
+          <span className="text-5xl font-bold tracking-tight">FinOpenPOS</span>
         </div>
-        <Card>
-          <form>
-            <CardContent className="space-y-4 mt-4">
+        <div className="relative space-y-6">
+          <div className="space-y-2">
+            <h1 className="text-3xl font-bold">{t("brandTitle")}</h1>
+            <p className="text-background/70">{t("brandSubtitle")}</p>
+          </div>
+          <ul className="flex flex-col items-start gap-3">
+            {features.map(({ key, icon: Icon }) => (
+              <BrandTag key={key} icon={Icon}>
+                {t(key)}
+              </BrandTag>
+            ))}
+          </ul>
+        </div>
+        <p className="relative text-sm text-background/70">
+          {t("brandFooter")}
+        </p>
+      </aside>
+      <div className="flex items-center justify-center p-6 lg:p-10">
+        <div className="w-full max-w-sm space-y-6">
+          <div className="space-y-2">
+            <MountainIcon className="h-8 w-8 lg:hidden" />
+            <h2 className="text-2xl font-bold">{t("title")}</h2>
+            <p className="text-sm text-muted-foreground">
+              {t("subtitle")}
+            </p>
+          </div>
+          <form className="space-y-6">
+            <div className="space-y-4">
               <div className="grid gap-2">
                 <Label htmlFor="name">{t("name")}</Label>
                 <Input
@@ -63,20 +96,23 @@ export default function SignupPage() {
                   autoComplete="new-password"
                 />
               </div>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-4">
+            </div>
+            <div className="flex flex-col gap-4">
               <Button className="w-full" formAction={signup}>
                 {t("submit")}
               </Button>
-              <p className="text-sm text-center text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("hasAccount")}{" "}
-                <Link href="/login" className="text-primary underline-offset-4 hover:underline">
+                <Link
+                  href="/login"
+                  className="text-primary underline-offset-4 hover:underline"
+                >
                   {t("logIn")}
                 </Link>
               </p>
-            </CardFooter>
+            </div>
           </form>
-        </Card>
+        </div>
       </div>
     </div>
   );
