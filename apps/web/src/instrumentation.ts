@@ -6,8 +6,12 @@ export async function register() {
 		);
 		await bootAddons();
 
-		const { seed } = await import("@/lib/db/seed");
-		await seed();
+		// Dados de demonstração só no banco embutido (desenvolvimento). Com
+		// DATABASE_URL (produção), a base nasce vazia.
+		if (!process.env.DATABASE_URL) {
+			const { seed } = await import("@/lib/db/seed");
+			await seed();
+		}
 
 		// Seeds dos addons (dados de referência, ex.: municípios IBGE)
 		await seedInstalledAddons();

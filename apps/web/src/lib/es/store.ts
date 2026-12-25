@@ -1,10 +1,11 @@
-import { EventStore } from "@finopenpos/event-sourcing";
+import { EventStore, type Querier } from "@finopenpos/event-sourcing";
 import * as dbModule from "@/lib/db";
 
 /**
- * Event store da aplicação, ligado à mesma instância PGlite do restante
- * do app. A resolução de `pglite` acontece a cada chamada para respeitar
- * mocks de módulo nos testes (cada arquivo de teste injeta sua instância).
+ * Event store da aplicação, ligado ao mesmo banco do restante do app:
+ * o PGlite embutido ou, com `DATABASE_URL`, o pool do Postgres. A resolução
+ * acontece a cada chamada para respeitar mocks de módulo nos testes (cada
+ * arquivo de teste injeta sua instância de `pglite`).
  *
  * `onAppended` encaminha cada append ao dispatcher de addons (assinaturas
  * de eventos de domínio) — import dinâmico e chamada lazy para evitar ciclo
@@ -12,7 +13,11 @@ import * as dbModule from "@/lib/db";
  */
 export const eventStore = new EventStore(
 	{
-		query: (sql, params) => dbModule.pglite.query(sql, params),
+		query: <T>(sql: string, params?: unknown[]) => {
+			const client = (dbModule.pglite ?? dbModule.pool) as Querier | undefined;
+			if (!client) throw new Error("Banco de dados não inicializado");
+			return client.query<T>(sql, params);
+		},
 	},
 	{
 		onAppended: async (events) => {
