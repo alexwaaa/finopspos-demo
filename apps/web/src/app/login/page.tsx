@@ -25,7 +25,7 @@ const features = [
 // Microinteração de entrada: o bloco do formulário surge centralizado (fade)
 // e, em seguida, desliza para a direita revelando a coluna da marca.
 const FADE_MS = 600;
-const SLIDE_MS = 900;
+const SLIDE_MS = 1800;
 const slideTiming = {
   animationDelay: `${FADE_MS}ms`,
   animationDuration: `${SLIDE_MS}ms`,
