@@ -16,3 +16,13 @@ bun run dev:web
 
 Acesse http://localhost:3001 e entre com a conta de demonstração (`test@example.com` / `test1234`).
 O primeiro start cria o banco embutido e popula os dados de demonstração.
+
+## Produção
+
+Esta cópia roda em produção no Railway com um Postgres à parte:
+
+- `Dockerfile.railway` compila e sobe a aplicação.
+- Com `DATABASE_URL`, o código usa o Postgres e a base nasce vazia; sem ela, usa o PGlite embutido com os dados de demonstração (desenvolvimento).
+- `BETTER_AUTH_URL` é o endereço público; `SIGNUP_DISABLED=true` fecha o cadastro.
+
+O caminho de produção do projeto original (`Dockerfile.production`, `docker-entrypoint-prod.sh`, `compose-production.yaml` e `apps/web/scripts/prepare-prod.ts`) foi removido daqui: reescrevia o código no build e não acompanhava o código atual. O `README` e `apps/docs` ainda descrevem esse caminho; valem para o projeto original, não para esta cópia.
