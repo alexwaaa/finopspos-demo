@@ -32,24 +32,20 @@ export default function EntrandoPage() {
   }, [router, queryClient, trpc]);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-muted bg-[url('/login-sky.svg')] bg-cover bg-center p-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-background/40"
-      />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-foreground p-6 text-background">
       <div
         role="status"
         aria-live="polite"
         className="relative flex flex-col items-center gap-6 text-center"
       >
-        <div className="flex items-center gap-2 text-lg font-semibold">
-          <MountainIcon className="h-6 w-6" />
-          <span>FinOpenPOS</span>
+        <div className="flex flex-col items-center gap-4">
+          <MountainIcon className="h-24 w-24" strokeWidth={1.5} />
+          <span className="text-5xl font-bold tracking-tight">FinOpenPOS</span>
         </div>
-        <Loader2Icon className="h-8 w-8 animate-spin text-primary" />
+        <Loader2Icon className="h-8 w-8 animate-spin" />
         <div className="space-y-2">
           <h1 className="text-2xl font-bold">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+          <p className="text-sm text-background/70">{t("subtitle")}</p>
         </div>
       </div>
     </div>

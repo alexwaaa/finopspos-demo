@@ -28,24 +28,20 @@ export default function SignupPage() {
       <div className="absolute top-4 right-4">
         <LocaleSwitcher />
       </div>
-      <aside className="relative hidden flex-col justify-between bg-muted bg-[url('/login-sky.svg')] bg-cover bg-center p-10 lg:flex">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/60 to-transparent"
-        />
-        <div className="relative flex items-center gap-2 text-lg font-semibold">
-          <MountainIcon className="h-6 w-6" />
-          <span>FinOpenPOS</span>
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-foreground p-10 text-background lg:flex">
+        <div className="relative flex flex-col items-start gap-4">
+          <MountainIcon className="h-24 w-24" strokeWidth={1.5} />
+          <span className="text-5xl font-bold tracking-tight">FinOpenPOS</span>
         </div>
         <div className="relative space-y-6">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold">{t("brandTitle")}</h1>
-            <p className="text-muted-foreground">{t("brandSubtitle")}</p>
+            <p className="text-background/70">{t("brandSubtitle")}</p>
           </div>
           <ul className="space-y-4">
             {features.map(({ key, icon: Icon }) => (
               <li key={key} className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-background">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-background/10">
                   <Icon className="h-5 w-5" />
                 </div>
                 <span className="pt-1.5 text-sm">{t(key)}</span>
@@ -53,7 +49,7 @@ export default function SignupPage() {
             ))}
           </ul>
         </div>
-        <p className="relative text-sm text-muted-foreground">
+        <p className="relative text-sm text-background/70">
           {t("brandFooter")}
         </p>
       </aside>

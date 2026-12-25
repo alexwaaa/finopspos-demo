@@ -20,7 +20,7 @@ import {
 	DollarSignIcon,
 	LayoutDashboardIcon,
 	MenuIcon,
-	Package2Icon,
+	MountainIcon,
 	PackageIcon,
 	ShoppingBagIcon,
 	ShoppingCartIcon,
@@ -74,7 +74,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
 	return (
 		<div className="flex min-h-screen w-full flex-col bg-muted/40">
-			<header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background px-3 sm:gap-4 sm:px-4">
+			<header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-foreground px-3 text-background sm:gap-4 sm:px-4">
 				<Button
 					variant="ghost"
 					size="icon"
@@ -88,10 +88,11 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 					href="/admin"
 					className="hidden items-center gap-2 font-semibold text-lg sm:flex"
 				>
-					<Package2Icon className="h-6 w-6" />
+					<MountainIcon className="h-7 w-7" strokeWidth={1.5} />
+						<span className="font-bold text-xl tracking-tight">FinOpenPOS</span>
 					<span className="sr-only">{t("adminPanel")}</span>
 				</Link>
-				<h1 className="truncate font-bold text-lg sm:text-xl">
+				<h1 className="truncate font-bold text-lg sm:border-background/20 sm:border-l sm:pl-4 sm:text-xl">
 					{pageNames[pathname]}
 				</h1>
 				<div className="ml-auto flex items-center gap-2">
@@ -140,7 +141,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 								className="flex items-center gap-2 font-semibold text-lg"
 								onClick={() => setMobileMenuOpen(false)}
 							>
-								<Package2Icon className="h-6 w-6" />
+								<MountainIcon className="h-6 w-6" />
 								<span>FinOpenPOS</span>
 							</Link>
 							<Button
