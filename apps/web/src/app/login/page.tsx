@@ -101,12 +101,12 @@ export default function LoginPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="w-full"
+                className="w-full [[data-demo-account=off]_&]:hidden"
                 onClick={fillDemo}
               >
                 {t("fillDemo")}
               </Button>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground [[data-signup=closed]_&]:hidden">
                 {t("noAccount")}{" "}
                 <Link
                   href="/signup"

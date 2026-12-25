@@ -22,8 +22,14 @@ export default async function RootLayout({
   const locale = await getLocale();
   const messages = await getMessages();
 
+  // Em produção (DATABASE_URL) não existe conta de demonstração, e o cadastro
+  // pode estar fechado (SIGNUP_DISABLED). As telas de entrada escondem o que
+  // não se aplica a partir destes atributos.
+  const demoAccount = process.env.DATABASE_URL ? "off" : "on";
+  const signup = process.env.SIGNUP_DISABLED === "true" ? "closed" : "open";
+
   return (
-    <html lang={locale}>
+    <html lang={locale} data-demo-account={demoAccount} data-signup={signup}>
       <body className={inter.className}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <TRPCReactProvider>
