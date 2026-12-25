@@ -44,7 +44,7 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-2">
-      <div className="absolute top-4 right-4">
+      <div className="absolute top-4 right-4 z-30">
         <LocaleSwitcher />
       </div>
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-foreground p-10 text-background lg:flex">
@@ -74,7 +74,7 @@ export default function LoginPage() {
           style={{ ...slideTiming, animationFillMode: "forwards" }}
         />
       </aside>
-      <div className="flex items-center justify-center p-6 lg:p-10">
+      <div className="relative z-20 flex items-center justify-center p-6 lg:p-10">
         <div
           className="w-full max-w-sm lg:animate-in lg:slide-in-from-left-[25vw] motion-reduce:animate-none"
           style={{ ...slideTiming, animationFillMode: "backwards" }}
