@@ -70,6 +70,8 @@ const messages: Messages = {
     featureStock: "Mantenha produtos e estoque sob controle",
     featureReports: "Acompanhe o caixa e os resultados da loja",
     brandFooter: "Sistema de ponto de venda de código aberto",
+    demoLink: "Usar conta demo",
+    createAccount: "Criar conta",
   },
   signup: {
     title: "Criar uma conta",

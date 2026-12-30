@@ -68,6 +68,8 @@ const messages = {
     featureStock: "Keep products and stock under control",
     featureReports: "Follow your cash flow and results",
     brandFooter: "Open-source point of sale system",
+    demoLink: "Use demo account",
+    createAccount: "Create account",
   },
   signup: {
     title: "Create an account",
